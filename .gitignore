@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+runs/
+test.log
+README.html
+README.pdf
+user_inputs_record.html
+user_inputs_record.pdf

@@ -1,0 +1,68 @@
+{
+  "exp_name": "mask_offper_reset_std_ramp45",
+  "legacy_naming": {
+    "train": {
+      "date_tag": "260309",
+      "experiment_tag": "mask_offper_reset_std_ramp45",
+      "legacy_filename": "train260309_mask_offper_reset_std.py"
+    },
+    "evaluate_unseen": {
+      "date_tag": "260316",
+      "legacy_filename": "evaluate_unseen_260316.py"
+    },
+    "evaluate_unseen_selectbest": {
+      "date_tag": "260316",
+      "legacy_filename": "evaluate_unseen_selectbest_260316.py"
+    }
+  },
+  "env": {
+    "x_min": -100,
+    "y_min": -100,
+    "x_max": 100,
+    "y_max": 100,
+    "num_vertices": 3,
+    "random_switch_on_number": 30,
+    "desired_edge_length": 150,
+    "anchor_radius": 3
+  },
+  "agent": {
+    "pointnet_feat_dim": 32,
+    "gamma": 0.95,
+    "batch_size": 128,
+    "replay_buffer_capacity": 30000,
+    "update_target_steps": 300,
+    "actor_lr": 0.0001,
+    "critic_lr": 0.0001,
+    "alpha_lr": 0.00005,
+    "weight_decay": 0.0001,
+    "target_entropy_scale": 0.4
+  },
+  "train": {
+    "num_episodes": 3000,
+    "max_steps": 3000,
+    "global_seed": null,
+    "collect_k": null,
+    "replay_quarantine_on_forced_timeout": false,
+    "min_episodes_before_timeout": 50,
+    "timeout_patience": 40,
+    "min_sil_improve": 0.01,
+    "min_imbalance_improve": 0.02,
+    "sil_threshold_start": 0.15,
+    "sil_threshold_end": 0.3,
+    "switches_to_reach_max": 45,
+    "std_threshold_start": 7.5,
+    "std_threshold_end": 3.5,
+    "imbalance_threshold_start": 0.45,
+    "imbalance_threshold_end": 0.15,
+    "min_ratio_multiplier": 0.5
+  },
+  "eval": {
+    "model_rel_path": "",
+    "run_rel_dir": "",
+    "num_vals": 20,
+    "max_steps": 3000,
+    "backoff_edge_lengths": [150, 140, 130, 110],
+    "max_points_for_pc": 1000,
+    "fixed_val_spec_seed": 20260316
+  }
+}

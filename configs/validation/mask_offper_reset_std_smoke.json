@@ -1,0 +1,49 @@
+{
+  "exp_name": "mask_offper_reset_std_smoke",
+  "legacy_naming": {
+    "train": {
+      "date_tag": "260309",
+      "experiment_tag": "mask_offper_reset_std",
+      "legacy_filename": "train260309_mask_offper_reset_std.py"
+    },
+    "evaluate_unseen": {
+      "date_tag": "260316",
+      "legacy_filename": "evaluate_unseen_260316.py"
+    },
+    "evaluate_unseen_selectbest": {
+      "date_tag": "260316",
+      "legacy_filename": "evaluate_unseen_selectbest_260316.py"
+    }
+  },
+  "env": {
+    "x_min": -20,
+    "y_min": -20,
+    "x_max": 20,
+    "y_max": 20,
+    "num_vertices": 3,
+    "random_switch_on_number": 3,
+    "desired_edge_length": 16,
+    "anchor_radius": 1
+  },
+  "agent": {
+    "pointnet_feat_dim": 16,
+    "batch_size": 8,
+    "replay_buffer_capacity": 128,
+    "update_target_steps": 10
+  },
+  "train": {
+    "num_episodes": 1,
+    "max_steps": 50,
+    "collect_k": 3,
+    "min_episodes_before_timeout": 1,
+    "timeout_patience": 1,
+    "switches_to_reach_max": 1
+  },
+  "eval": {
+    "num_vals": 2,
+    "max_steps": 50,
+    "backoff_edge_lengths": [16, 14, 12],
+    "max_points_for_pc": 64,
+    "fixed_val_spec_seed": 20260331
+  }
+}

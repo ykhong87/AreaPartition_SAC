@@ -1,0 +1,45 @@
+{
+  "exp_name": "mask_offper_reset_std_ab_quarantine_off",
+  "env": {
+    "x_min": -20,
+    "y_min": -20,
+    "x_max": 20,
+    "y_max": 20,
+    "num_vertices": 3,
+    "random_switch_on_number": 3,
+    "desired_edge_length": 16,
+    "anchor_radius": 1
+  },
+  "agent": {
+    "pointnet_feat_dim": 16,
+    "batch_size": 8,
+    "replay_buffer_capacity": 256,
+    "update_target_steps": 10
+  },
+  "train": {
+    "num_episodes": 20,
+    "max_steps": 50,
+    "global_seed": 20260331,
+    "collect_k": 3,
+    "replay_quarantine_on_forced_timeout": false,
+    "min_episodes_before_timeout": 2,
+    "timeout_patience": 1,
+    "min_sil_improve": 0.01,
+    "min_imbalance_improve": 0.02,
+    "switches_to_reach_max": 4,
+    "sil_threshold_start": 0.55,
+    "sil_threshold_end": 0.70,
+    "imbalance_threshold_start": 0.12,
+    "imbalance_threshold_end": 0.08,
+    "std_threshold_start": 0.15,
+    "std_threshold_end": 0.08,
+    "min_ratio_multiplier": 0.90
+  },
+  "eval": {
+    "num_vals": 2,
+    "max_steps": 50,
+    "backoff_edge_lengths": [16, 14, 12],
+    "max_points_for_pc": 64,
+    "fixed_val_spec_seed": 20260331
+  }
+}
